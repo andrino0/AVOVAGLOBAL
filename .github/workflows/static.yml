@@ -1,4 +1,4 @@
-# Simple workflow for deploying static content to GitHub Pages
+# Publica o site sem git checkout: usa a API do GitHub, compatível com o repositório SHA-256.
 name: Deploy static content to Pages
 
 on:
@@ -22,16 +22,35 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - name: Baixar arquivos pela API do GitHub (sem checkout)
+        uses: actions/github-script@v7
         with:
-          ref: main
-      - name: Setup Pages
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const tree = await github.rest.git.getTree({
+              owner, repo, tree_sha: context.sha, recursive: '1'
+            });
+            if (tree.data.truncated) {
+              throw new Error('A lista de arquivos foi truncada; publicação cancelada por segurança.');
+            }
+            for (const item of tree.data.tree) {
+              if (item.type !== 'blob' || item.path.startsWith('.git/')) continue;
+              const blob = await github.rest.git.getBlob({
+                owner, repo, file_sha: item.sha
+              });
+              const destination = path.join(process.env.GITHUB_WORKSPACE, item.path);
+              fs.mkdirSync(path.dirname(destination), { recursive: true });
+              fs.writeFileSync(destination, Buffer.from(blob.data.content, 'base64'));
+            }
+      - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Upload artifact
+      - name: Preparar arquivos do site
         uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
-      - name: Deploy to GitHub Pages
+      - name: Publicar no GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
