@@ -315,3 +315,52 @@ document.getElementById('copyPix').addEventListener('click', async function () {
     margin-right:auto!important;
   }
 }
+
+
+/* TV: manter cada QR Code unido ao respectivo texto e botão. */
+@media (min-width:801px), (min-device-width:801px) and (max-width:800px){
+  #acesso-avova .access-grid{
+    width:100%!important;
+    max-width:1180px!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-items:stretch!important;
+    justify-content:center!important;
+    gap:24px!important;
+  }
+  #acesso-avova .access-card{
+    box-sizing:border-box!important;
+    width:100%!important;
+    min-width:0!important;
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:20px!important;
+    padding:22px!important;
+  }
+  #acesso-avova .access-qr{
+    display:block!important;
+    flex:0 0 150px!important;
+    width:150px!important;
+    height:150px!important;
+    margin:0!important;
+  }
+  #acesso-avova .access-copy{
+    flex:1 1 auto!important;
+    min-width:0!important;
+    text-align:center!important;
+  }
+  #acesso-avova .access-copy h3,
+  #acesso-avova .access-copy p,
+  #acesso-avova .access-copy .access-label{
+    text-align:center!important;
+  }
+  #acesso-avova .access-copy .access-button{
+    display:inline-block!important;
+    margin:8px auto 0!important;
+    white-space:normal!important;
+  }
+}
