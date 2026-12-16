@@ -256,3 +256,62 @@ document.getElementById('copyPix').addEventListener('click', async function () {
 <!-- Atualizacao tecnica para iniciar nova publicacao do GitHub Pages -->
 
 <!-- Publicacao Pages: nova tentativa com artefato limpo. -->
+
+
+/* TV e telas grandes: centralizar as seções Parcerias e Contato,
+   mantendo a apresentação atual em celulares. */
+@media (min-width:801px), (min-device-width:801px) and (max-width:800px){
+  #parcerias>.wrap,
+  #contato>.wrap{
+    width:min(1100px,92%)!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+  }
+  #parcerias .head,
+  #contato .head{
+    width:100%!important;
+    max-width:900px!important;
+    margin:0 auto 30px!important;
+    text-align:center!important;
+  }
+  #parcerias .partner-grid{
+    width:100%!important;
+    max-width:1000px!important;
+    margin:0 auto!important;
+    justify-items:stretch!important;
+    justify-content:center!important;
+  }
+  #parcerias .partner{
+    width:100%!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    text-align:center!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+  }
+  #contato .contact-panel{
+    width:100%!important;
+    max-width:900px!important;
+    margin:0 auto!important;
+    text-align:center!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+  }
+  #contato .contact-panel p{
+    width:100%!important;
+    max-width:760px!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    text-align:center!important;
+  }
+  #contato .contact-panel .cta{
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+}
