@@ -75,6 +75,33 @@ body .author-closing, body .partner-grid, body .project-showcase{
 body .impact ul{list-style:none;padding-left:0}
 body .impact li{margin-left:auto;margin-right:auto}
 
+
+
+/* Hero: logomarca abaixo do texto principal e centralizada,
+   inclusive no modo computador do navegador do celular. */
+.hero-grid{
+  grid-template-columns:minmax(0,1fr)!important;
+  justify-items:center!important;
+  text-align:center!important;
+}
+.hero-grid>div:first-child{
+  width:100%!important;
+  max-width:850px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  text-align:center!important;
+}
+.hero-grid>div:first-child p{margin-left:auto!important;margin-right:auto!important}
+.hero-grid .globe{
+  grid-column:1!important;
+  width:min(360px,80%)!important;
+  max-width:360px!important;
+  margin:28px auto 0!important;
+}
+.hero-grid .globe img{
+  display:block!important;width:100%!important;height:auto!important;margin:0 auto!important;
+}
+
 </style></head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#inicio" aria-label="AVOVA GLOBAL — Início"><img src="assets/avova-global-logo-75.jpg" alt="Logomarca oficial AVOVA GLOBAL"></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Abrir menu"><span></span><span></span><span></span><b>MENU</b></button><nav id="main-menu" aria-label="Menu principal"><a href="#inicio">Início</a><a href="#pelotas">Projeto</a><a href="#pilares">Pilares</a><a href="#parcerias">Parcerias</a><a href="#pix-solidario">Pix Solidário</a><a href="#contato">Contato</a><a href="#acesso-avova">APP / WEB</a><a href="#sobre-autor">Sobre o Autor</a></nav></div></header>
