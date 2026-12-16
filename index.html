@@ -102,6 +102,36 @@ body .impact li{margin-left:auto;margin-right:auto}
   display:block!important;width:100%!important;height:auto!important;margin:0 auto!important;
 }
 
+
+
+/* TV: manter os três projetos lado a lado mesmo quando o navegador
+   informa uma largura CSS reduzida, usando a largura física do dispositivo. */
+@media (min-device-width:801px) and (max-width:800px){
+  .project-showcase{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:16px!important;
+    width:100%!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+  .project-card{
+    min-width:0!important;
+    align-items:center!important;
+    text-align:center!important;
+    padding:clamp(12px,2vw,22px)!important;
+  }
+  .project-card img{
+    width:100%!important;
+    height:clamp(65px,8vw,112px)!important;
+    object-position:center!important;
+  }
+  .project-card h3,.project-card p,.project-card a{
+    text-align:center!important;
+    overflow-wrap:anywhere!important;
+  }
+}
+
 </style></head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#inicio" aria-label="AVOVA GLOBAL — Início"><img src="assets/avova-global-logo-75.jpg" alt="Logomarca oficial AVOVA GLOBAL"></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Abrir menu"><span></span><span></span><span></span><b>MENU</b></button><nav id="main-menu" aria-label="Menu principal"><a href="#inicio">Início</a><a href="#pelotas">Projeto</a><a href="#pilares">Pilares</a><a href="#parcerias">Parcerias</a><a href="#pix-solidario">Pix Solidário</a><a href="#contato">Contato</a><a href="#acesso-avova">APP / WEB</a><a href="#sobre-autor">Sobre o Autor</a></nav></div></header>
