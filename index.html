@@ -374,17 +374,30 @@ floatingToggle.addEventListener('click', function () {
   const isOpen = floatingMenu.classList.toggle('open');
   floatingToggle.setAttribute('aria-expanded', String(isOpen));
 });
-floatingLinks.forEach(link => link.addEventListener('click', function () {
+function closeFloatingMenu() {
   floatingMenu.classList.remove('open');
   floatingToggle.setAttribute('aria-expanded', 'false');
-}));
+}
+floatingLinks.forEach(link => link.addEventListener('click', closeFloatingMenu));
+// Qualquer interação fora do próprio menu recolhe o painel imediatamente.
+document.addEventListener('pointerdown', event => {
+  if (!floatingMenu.classList.contains('open')) return;
+  if (floatingMenu.contains(event.target)) return;
+  closeFloatingMenu();
+}, true);
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') {
-    floatingMenu.classList.remove('open');
-    floatingToggle.setAttribute('aria-expanded', 'false');
+  if (event.key === 'Escape' || event.key === 'Enter' || event.key === ' ') {
+    if (!floatingMenu.contains(event.target)) closeFloatingMenu();
   }
 });
-window.addEventListener('scroll', updateFloatingMenu, {passive:true});
+// Rolagem, gesto de toque ou movimento do mouse fecham o painel antes de continuar.
+window.addEventListener('scroll', () => {
+  closeFloatingMenu();
+  updateFloatingMenu();
+}, {passive:true});
+document.addEventListener('scroll', closeFloatingMenu, {passive:true,capture:true});
+window.addEventListener('wheel', closeFloatingMenu, {passive:true});
+window.addEventListener('touchmove', closeFloatingMenu, {passive:true});
 window.addEventListener('resize', updateFloatingMenu);
 updateFloatingMenu();
 
